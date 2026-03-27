@@ -15,6 +15,12 @@ const fetchProducts = async (): Promise<IProduct[] | undefined> => {
         console.log(error);
     }
 }
+
+const deleteProduct = async (id: number): Promise<void> => {
+    await axios.delete(`http://localhost:3000/products/${id}`)
+}
+
 export const productServices = {
-    fetchProducts
+    fetchProducts,
+    deleteProduct
 }
