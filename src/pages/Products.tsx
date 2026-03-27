@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { productServices } from "../services/products";
 import { Button, Popconfirm, Table } from "antd";
+import { Link } from "react-router";
 
 interface IProduct {
   id: number;
@@ -22,7 +23,6 @@ const Products = () => {
       queryClient.invalidateQueries({ queryKey: ["products"] });
     },
   });
-
 
   const handleDelete = (id: number) => {
     mutation.mutate(id);
@@ -75,7 +75,14 @@ const Products = () => {
     },
   ];
 
-  return <Table dataSource={query.data} columns={columns} rowKey="id" />;
+  return (
+    <>
+      <Link to="/product-create">
+        <Button> Add product </Button>
+      </Link>
+      <Table dataSource={query.data} columns={columns} rowKey="id" />
+    </>
+  );
 };
 
 export default Products;
