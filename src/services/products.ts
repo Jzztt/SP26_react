@@ -1,5 +1,5 @@
 import axios from "axios"
-interface IProduct {
+export interface IProduct {
     id: number,
     name: string,
     price: number,
@@ -22,8 +22,29 @@ const deleteProduct = async (id: number): Promise<void> => {
 const createProduct = async (product: Omit<IProduct, "id">): Promise<void> => {
     await axios.post(`http://localhost:3000/products/`, product)
 }
+
+const fetchProductById = async (id: string): Promise<IProduct | undefined> => {
+    try {
+        const { data } = await axios.get(`http://localhost:3000/products/${id}`)
+        return data;
+    } catch (error) {
+        throw new Error('Network response was not ok')
+
+    }
+}
+
+const updateProduct = async (id: string, product:  Omit<IProduct, "id">): Promise<IProduct | undefined> => {
+    try {
+        const { data } = await axios.put(`http://localhost:3000/products/${id}`, product)
+        return data;
+    } catch (error) {
+        throw new Error('Network response was not ok')
+    }
+}
 export const productServices = {
     fetchProducts,
     deleteProduct,
-    createProduct
+    createProduct,
+    fetchProductById,
+    updateProduct
 }

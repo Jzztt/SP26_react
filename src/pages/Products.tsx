@@ -61,7 +61,9 @@ const Products = () => {
         console.log(product);
         return (
           <>
-            <Button type="primary">Edit</Button>
+            <Link to={`/product-edit/${product.id}`}>
+              <Button type="primary">Edit</Button>
+            </Link>
             <Popconfirm
               title="Delete the task"
               description="Are you sure to delete this task?"
