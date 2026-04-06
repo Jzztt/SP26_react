@@ -41,6 +41,8 @@ const updateProduct = async (id: string, product:  Omit<IProduct, "id">): Promis
         throw new Error('Network response was not ok')
     }
 }
+
+
 export const productServices = {
     fetchProducts,
     deleteProduct,
